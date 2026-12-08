@@ -272,6 +272,61 @@ header{background:rgba(255,253,247,.88)!important;border-bottom-color:#eee9dc!im
  .portrait-stage:before,.hero-visual .orbit,.hero-visual .float-card{animation:none!important}
 }
 
+
+/* Match the supplied hero visual: a perfectly round luminous sphere with orbiting paths */
+.hero-visual{min-height:480px;position:relative;display:grid;place-items:center;overflow:visible}
+.portrait-stage{
+ width:min(340px,72%);aspect-ratio:1;border-radius:50%;overflow:visible;
+ position:relative;display:grid;place-items:center;
+ background:
+  radial-gradient(circle at 34% 27%,rgba(255,255,255,.99) 0 7%,transparent 32%),
+  radial-gradient(circle at 42% 40%,#fffefa 0%,#f8f3e4 46%,#eadfbe 100%);
+ box-shadow:0 24px 78px rgba(124,105,63,.14),inset -18px -22px 48px rgba(180,157,105,.10),inset 12px 12px 35px rgba(255,255,255,.98);
+ animation:heroSphereFloat 8s ease-in-out infinite;
+}
+.portrait-stage:before{
+ content:"";position:absolute;inset:10%;border:1px solid rgba(111,137,151,.42);
+ border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.20),0 0 0 46px rgba(255,255,255,.13);
+ animation:haloPulse 7s ease-in-out infinite;
+}
+.portrait-stage:after{
+ content:"H";position:absolute;inset:0;display:grid;place-items:center;
+ font:500 clamp(150px,19vw,225px)/1 var(--serif);color:rgba(113,135,154,.14);letter-spacing:-.1em;
+}
+.hero-visual .orbit{
+ position:absolute;top:50%;left:50%;width:124%;height:43%;
+ border:1px solid rgba(111,137,151,.52);border-radius:50%;
+ transform:translate(-50%,-50%) rotate(-32deg);
+ animation:heroOrbitA 17s linear infinite;pointer-events:none;
+}
+.hero-visual .orbit.two{
+ width:143%;height:54%;border-color:rgba(190,163,111,.52);border-style:dashed;
+ transform:translate(-50%,-50%) rotate(38deg);
+ animation:heroOrbitB 23s linear infinite reverse;
+}
+.hero-visual .float-card{
+ z-index:3;position:absolute;background:rgba(255,254,250,.95);
+ border:1px solid #eee8d9;border-radius:4px;
+ box-shadow:0 18px 40px rgba(75,65,45,.10);backdrop-filter:blur(12px);
+ padding:15px 18px;font-size:10px;color:var(--muted);line-height:1.7;
+ animation:float 7s ease-in-out infinite;
+}
+.hero-visual .float-card strong{display:block;font:700 13px var(--display);color:var(--ink)}
+.hero-visual .float-card.one{left:-2%;bottom:54px}
+.hero-visual .float-card.two{right:-2%;top:65px;animation-delay:-3s}
+@keyframes heroSphereFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes heroOrbitA{from{transform:translate(-50%,-50%) rotate(-32deg)}to{transform:translate(-50%,-50%) rotate(328deg)}}
+@keyframes heroOrbitB{from{transform:translate(-50%,-50%) rotate(38deg)}to{transform:translate(-50%,-50%) rotate(398deg)}}
+@media(max-width:800px){
+ .hero-visual{min-height:350px}
+ .portrait-stage{width:235px}
+ .hero-visual .float-card.one{left:-2%;bottom:22px}
+ .hero-visual .float-card.two{right:-2%;top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .portrait-stage,.portrait-stage:before,.hero-visual .orbit,.hero-visual .float-card{animation:none!important}
+}
+
 </style>
 </head>
 <body>
