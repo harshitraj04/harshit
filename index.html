@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fa">
-<meta name="description" content="Harshit Raj — Data, AI, Product and human-centred design.">
+<meta name="theme-color" content="#eef3f8">
+<meta name="description" content="Harshit Raj — Data Engineer with an understanding of human-centred design and AI principles.">
 <title>Harshit Raj — Data × AI × Product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -25,15 +25,50 @@ header{position:sticky;top:0;z-index:15;background:#f7f8faeF;backdrop-filter:blu
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes orbit{to{transform:rotate(328deg)}}@keyframes marquee{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.reveal-child{opacity:1;transform:none}}
 @media(max-width:800px){.wrap{width:calc(100% - 40px)}.nav{height:68px}.navlinks{display:none}.hero{grid-template-columns:1fr;gap:15px;padding:60px 0}.hero-visual{grid-row:1;min-height:330px}.portrait-stage{width:255px}.float-card.one{left:0}.float-card.two{right:0}h1{font-size:58px}.section{padding:75px 0}.section-head{display:block}.section-intro{margin-top:17px}.about-grid,.timeline-wrap{grid-template-columns:1fr;gap:28px}.about-visual{min-height:230px}.skills-grid,.focus-grid,.community-grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr;gap:8px}.edu-card{display:block}.edu-year{display:block;margin-top:15px}.project-empty{padding:40px 22px}.footer .wrap{flex-direction:column;gap:10px}.contact{padding:72px 0}}
 @media(hover:hover) and (pointer:fine){.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:30;border-radius:50%;opacity:0;transform:translate(-50%,-50%)}.cursor-dot{width:6px;height:6px;background:var(--blue)}.cursor-ring{width:32px;height:32px;border:1px solid #718ba0a8;transition:width .2s,height .2s,border-color .2s}.cursor-on .cursor-dot,.cursor-on .cursor-ring{opacity:1}.cursor-hover .cursor-ring{width:50px;height:50px;border-color:var(--gold)}}
+
+/* Reference-inspired animated atmosphere and portrait orbit */
+:root{--bg:#eef3f8;--surface:#f9fbfd;--ink:#172b40;--muted:#627589;--line:#dce5ed;--blue:#4f7ea7;--blue2:#e3edf5;--gold:#b6a17d}
+body{background:#eef3f8}
+.ambient-wash{position:fixed;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 17% 18%,#c9dcedb8 0,transparent 34%),radial-gradient(ellipse at 83% 28%,#d8dff0a8 0,transparent 32%),radial-gradient(ellipse at 55% 90%,#d9e8e9a0 0,transparent 37%);filter:blur(16px);animation:washDrift 24s ease-in-out infinite alternate}
+#ambient{z-index:1;opacity:.78}
+body>*:not(#ambient):not(.ambient-wash){position:relative;z-index:2}
+header{background:#eef3f8d9}
+.hero{min-height:660px}
+.hero-visual{min-height:500px}
+.portrait-stage{width:min(370px,82%);aspect-ratio:1;border-radius:50%;overflow:visible;background:radial-gradient(circle at 36% 27%,#fff 0,#e8f0f6 43%,#cbdce9 100%);box-shadow:0 25px 80px #426b9120,inset 0 0 50px #fff9;display:grid;place-items:center}
+.portrait-stage:before{content:"";position:absolute;inset:10%;border:1px solid #7294b34d;border-radius:50%;box-shadow:0 0 0 22px #ffffff25,0 0 0 46px #ffffff19;animation:haloPulse 7s ease-in-out infinite}
+.portrait-stage:after{content:none}
+.profile-photo{position:absolute;z-index:2;width:66%;height:66%;object-fit:cover;object-position:center 30%;border-radius:50%;border:7px solid #f8fbfd;box-shadow:0 14px 42px #29445d2b}
+.portrait-fallback{position:absolute;z-index:1;width:66%;height:66%;border-radius:50%;background:linear-gradient(145deg,#d5e3ee,#f9fbfd);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#527391;border:7px solid #f8fbfd;box-shadow:0 14px 42px #29445d20}
+.portrait-fallback span{font:500 76px var(--serif);letter-spacing:-.08em}
+.portrait-fallback small{font:700 8px var(--sans);letter-spacing:.14em}
+.orbit{position:absolute;inset:-9%;width:auto;height:auto;border:1px solid #6288a75c;border-radius:50%;transform:none;animation:orbitSpin 20s linear infinite;pointer-events:none}
+.orbit:before{content:none}
+.orbit i{position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:#527fa4;border:3px solid #eef3f8;box-shadow:0 0 0 5px #527fa426}
+.orbit-two{inset:-17%;animation-duration:27s;animation-direction:reverse;border-style:dashed;border-color:#9babc16b}
+.orbit-two i{left:auto;right:12%;top:7%;width:9px;height:9px;background:#b7a17b}
+.orbit-three{inset:-25%;animation-duration:34s;border-color:#7898b02e}
+.orbit-three i{top:auto;left:17%;bottom:8%;width:7px;height:7px;background:#8ca8bd}
+.float-card{z-index:4;background:#fafdffed;border-color:#dce6ee;box-shadow:0 18px 45px #29445d16;backdrop-filter:blur(12px)}
+.float-card.one{left:-4%;bottom:54px}.float-card.two{right:-4%;top:70px}
+.marquee{background:#f9fbfd9c}
+.tint{background:#e5edf4}
+.contact,.footer{background:#e5edf4}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes washDrift{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}100%{transform:translate3d(1.5%,1.5%,0) scale(1.07)}}
+@keyframes haloPulse{0%,100%{opacity:.45;transform:scale(.98)}50%{opacity:.9;transform:scale(1.025)}}
+@media(max-width:800px){.hero-visual{min-height:350px}.portrait-stage{width:245px}.float-card.one{left:-2%}.float-card.two{right:-2%}}
+@media(prefers-reduced-motion:reduce){.ambient-wash{animation:none}.orbit,.portrait-stage:before{animation:none}}
+
 </style>
 </head>
 <body>
-<canvas id="ambient" aria-hidden="true"></canvas><div class="progress" id="progress"></div>
+<div class="ambient-wash" aria-hidden="true"></div><canvas id="ambient" aria-hidden="true"></canvas><div class="progress" id="progress"></div>
 <header><div class="wrap nav"><a class="brand" href="#">harshit<i>.</i></a><nav class="navlinks"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#community">Community</a></nav><a class="nav-cta" href="#contact">Let's connect ↗</a></div></header>
 <main>
 <section class="wrap hero">
- <div class="hero-text"><div class="eyebrow">Harshit Raj · India</div><h1>Data. AI.<br><span>Human-centred</span><br>products.</h1><p class="hero-copy">I build at the intersection of data, emerging technology and human experience. An engineer by background, exploring product management and UX to make technology more useful, intuitive and meaningful.</p><div class="hero-actions"><a class="btn" href="#about">Explore my journey <span>↗</span></a><a class="underlink" href="#contact">Connect with me</a></div><div class="availability">Open to meaningful opportunities</div></div>
- <div class="hero-visual"><div class="portrait-stage" id="portrait"><div class="orbit"></div><div class="orbit two"></div></div><div class="float-card one"><strong>4+ years</strong>Building data platforms<br>and digital capabilities</div><div class="float-card two"><strong>Curious by nature</strong>Data · AI · Product · UX</div></div>
+ <div class="hero-text"><div class="eyebrow">Harshit Raj · India</div><h1>Data Engineer.<br><span>Design-minded.</span><br>AI-aware.</h1><p class="hero-copy">I’m a Data Engineer with a growing understanding of human-centred design and AI principles. I bring data and engineering foundations together with curiosity about how people experience technology — building solutions that are useful, intuitive and responsible.</p><div class="hero-actions"><a class="btn" href="#about">Explore my journey <span>↗</span></a><a class="underlink" href="#contact">Connect with me</a></div><div class="availability">Open to meaningful opportunities</div></div>
+ <div class="hero-visual"><div class="portrait-stage" id="portrait"><div class="portrait-fallback"><span>HR</span><small>YOUR PHOTO · profile.jpg</small></div><img class="profile-photo" src="profile.jpg" alt="Portrait of Harshit Raj" onerror="this.style.display='none'"><div class="orbit orbit-one"><i></i></div><div class="orbit orbit-two"><i></i></div><div class="orbit orbit-three"><i></i></div></div><div class="float-card one"><strong>Data Engineer</strong>Building reliable data<br>platforms at scale</div><div class="float-card two"><strong>Design + AI mindset</strong>Technology with people<br>at the centre</div></div>
 </section>
 <div class="marquee"><div class="marquee-track"><span>Data engineering</span><span>Artificial intelligence</span><span>Product thinking</span><span>Human-centred design</span><span>Continuous learning</span><span>Data engineering</span><span>Artificial intelligence</span><span>Product thinking</span><span>Human-centred design</span><span>Continuous learning</span></div></div>
 <section class="wrap section reveal" id="about"><div class="section-head"><div><div class="kicker">01 / About me</div><h2>Turning complexity<br>into clarity.</h2></div><p class="section-intro">I enjoy connecting technology, business and people — and exploring what becomes possible when all three work together.</p></div><div class="about-grid"><div class="about-visual reveal-child"><div class="about-quote">“Stay curious. Build with empathy. Keep making things a little better.”</div><div class="about-caption">A personal philosophy</div></div><div class="about-copy reveal-child"><p>I'm a technology professional with a B.Tech in Information Technology and a background in data engineering. My work has involved building and modernising data platforms, solving complex data problems and collaborating across teams.</p><p>At Ford Motor Company, I worked on cloud data engineering and analytics initiatives, including connected-vehicle and EV charging data. That experience sparked a deeper interest in the products and experiences built on top of technology.</p><p>I'm now expanding my perspective across product management, UX design and responsible AI — learning how to identify meaningful problems, understand people and shape better solutions.</p><div class="stat-row"><div class="stat"><strong>4+</strong><span>Years in technology</span></div><div class="stat"><strong>3</strong><span>Areas I connect</span></div><div class="stat"><strong>∞</strong><span>Things to learn</span></div></div></div></div></section>
