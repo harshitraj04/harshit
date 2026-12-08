@@ -221,6 +221,57 @@ header{background:rgba(255,253,247,.88)!important;border-bottom-color:#eee9dc!im
 .hero-art .orb:after{border-color:rgba(190,163,111,.48)!important}
 @media(prefers-reduced-motion:reduce){.ambient-wash{animation:none!important}}
 
+
+/* Hero visual adopted from the supplied reference: portrait sphere and animated orbital rings */
+.hero-visual{min-height:440px;position:relative;display:grid;place-items:center;overflow:visible}
+.portrait-stage{
+ width:min(390px,85%);aspect-ratio:1/1.08;border-radius:48% 48% 7px 7px;
+ background:linear-gradient(145deg,#f0e9d5,#fffefa 54%,#e8dfc9);
+ position:relative;overflow:hidden;
+ box-shadow:0 30px 70px rgba(91,78,52,.10);
+ transform-style:preserve-3d;
+}
+.portrait-stage:before{
+ content:'';position:absolute;width:76%;height:76%;left:12%;top:12%;
+ border:1px solid rgba(143,164,183,.34);border-radius:50%;
+ box-shadow:0 0 0 25px rgba(255,255,255,.20),0 0 0 55px rgba(255,255,255,.16);
+ animation:rotate 32s linear infinite;
+}
+.portrait-stage:after{
+ content:'H';position:absolute;inset:0;display:grid;place-items:center;
+ font:500 clamp(170px,22vw,270px)/1 var(--serif);
+ color:rgba(72,107,135,.17);letter-spacing:-.1em;
+}
+.hero-visual .orbit{
+ position:absolute;border:1px solid rgba(120,146,166,.48);border-radius:50%;
+ width:115%;height:38%;transform:rotate(-32deg);
+ animation:orbit 17s linear infinite;
+}
+.hero-visual .orbit.two{
+ width:130%;height:48%;transform:rotate(38deg);
+ animation-direction:reverse;animation-duration:23s;
+}
+.hero-visual .float-card{
+ position:absolute;background:rgba(255,254,250,.94);border:1px solid #eee8d9;
+ border-radius:3px;box-shadow:0 18px 40px rgba(75,65,45,.09);
+ padding:15px 18px;font-size:10px;color:var(--muted);line-height:1.7;
+ animation:float 7s ease-in-out infinite;
+}
+.hero-visual .float-card strong{
+ display:block;font:700 13px var(--display);color:var(--ink)
+}
+.hero-visual .float-card.one{left:-2%;bottom:54px}
+.hero-visual .float-card.two{right:-2%;top:65px;animation-delay:-3s}
+@media(max-width:800px){
+ .hero-visual{grid-row:1;min-height:330px}
+ .portrait-stage{width:255px}
+ .hero-visual .float-card.one{left:0}
+ .hero-visual .float-card.two{right:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .portrait-stage:before,.hero-visual .orbit,.hero-visual .float-card{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -229,7 +280,7 @@ header{background:rgba(255,253,247,.88)!important;border-bottom-color:#eee9dc!im
 <main>
 <section class="wrap hero hero-updated">
  <div class="hero-copy-block"><div class="eyebrow">Hello, I'm Harshit Raj</div><h1>Building at the intersection of <em>technology, AI &amp; people.</em></h1><p class="intro">Engineer by experience. Product thinker by curiosity. Exploring how thoughtful design and emerging technology can make everyday experiences better.</p><div class="actions"><a class="btn" href="#about">Explore my work <span>↗</span></a><a class="textlink" href="#contact">Get in touch</a></div></div>
- <div class="hero-art"><div class="orb"></div><div class="art-note"><strong>Curiosity, with intention.</strong>Data · AI · Product · Design</div></div>
+ <div class="hero-visual"><div class="portrait-stage" id="portrait"><div class="orbit"></div><div class="orbit two"></div></div><div class="float-card one"><strong>4+ years</strong>Building data platforms<br>and digital capabilities</div><div class="float-card two"><strong>Curious by nature</strong>Data · AI · Product · UX</div></div>
 </section>
 <div class="marquee"><div class="marquee-track"><span>Data engineering</span><span>Artificial intelligence</span><span>Product thinking</span><span>Human-centred design</span><span>Continuous learning</span><span>Data engineering</span><span>Artificial intelligence</span><span>Product thinking</span><span>Human-centred design</span><span>Continuous learning</span></div></div>
 <section class="wrap section reveal" id="about"><div class="section-head"><div><div class="kicker">01 / About me</div><h2>Turning complexity<br>into clarity.</h2></div><p class="section-intro">I enjoy connecting technology, business and people — and exploring what becomes possible when all three work together.</p></div><div class="about-grid"><div class="about-visual reveal-child"><div class="about-quote">“Stay curious. Build with empathy. Keep making things a little better.”</div><div class="about-caption">A personal philosophy</div></div><div class="about-copy reveal-child"><p>I'm a technology professional with a B.Tech in Information Technology and a background in data engineering. My work has involved building and modernising data platforms, solving complex data problems and collaborating across teams.</p><p>At Ford Motor Company, I worked on cloud data engineering and analytics initiatives, including connected-vehicle and EV charging data. That experience sparked a deeper interest in the products and experiences built on top of technology.</p><p>I'm now expanding my perspective across product management, UX design and responsible AI — learning how to identify meaningful problems, understand people and shape better solutions.</p><div class="stat-row"><div class="stat"><strong>4+</strong><span>Years in technology</span></div><div class="stat"><strong>3</strong><span>Areas I connect</span></div><div class="stat"><strong>∞</strong><span>Things to learn</span></div></div></div></div></section>
