@@ -187,6 +187,40 @@ header{background:rgba(245,248,252,.86)!important;border-bottom-color:#e1e9f1}
 @media(max-width:800px){.hero-art{min-height:330px}.hero-art .orb{width:220px}}
 @media(prefers-reduced-motion:reduce){.hero-art .orb,.hero-art .orb:before,.hero-art .orb:after{animation:none!important}}
 
+
+/* Warm ivory and pale butter palette */
+:root{
+ --bg:#fffdf7;--surface:#fffefa;--ink:#302d26;--muted:#777267;
+ --line:#eee9dc;--blue:#71879a;--blue2:#f3f1e8;--gold:#c5ad79;
+}
+html,body{background:#fffdf7!important;color:#302d26}
+header{background:rgba(255,253,247,.88)!important;border-bottom-color:#eee9dc!important}
+.tint,.contact,.footer{background:#faf7ec!important}
+.marquee{background:rgba(255,254,250,.82)!important}
+.ambient-wash{
+ background:
+  radial-gradient(ellipse at 16% 18%,rgba(247,235,195,.48) 0,transparent 39%),
+  radial-gradient(ellipse at 82% 24%,rgba(255,247,220,.72) 0,transparent 37%),
+  radial-gradient(ellipse at 52% 88%,rgba(242,235,211,.48) 0,transparent 42%)!important;
+ opacity:.92!important;filter:blur(24px);
+}
+#ambient{opacity:.9!important}
+.btn{background:#373329!important;box-shadow:0 10px 24px rgba(72,63,42,.10)}
+.btn:hover{background:#71879a!important}
+.nav-cta{border-color:#ded5bf!important}
+.project-empty,.skill-card,.focus-card,.community-card,.experience-card,.education-card{
+ background:rgba(255,254,250,.78)!important;border-color:#eee8d9!important
+}
+.hero-art .orb{
+ background:
+  radial-gradient(circle at 36% 30%,rgba(255,255,255,.99) 0 7%,transparent 31%),
+  radial-gradient(circle at 42% 38%,#fffefa 0%,#f8f3e4 46%,#eadfbe 100%)!important;
+ box-shadow:0 22px 75px rgba(124,105,63,.13),inset -18px -22px 48px rgba(180,157,105,.10),inset 12px 12px 35px rgba(255,255,255,.98)!important;
+}
+.hero-art .orb:before{border-color:rgba(111,137,151,.46)!important}
+.hero-art .orb:after{border-color:rgba(190,163,111,.48)!important}
+@media(prefers-reduced-motion:reduce){.ambient-wash{animation:none!important}}
+
 </style>
 </head>
 <body>
