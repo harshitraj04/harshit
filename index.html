@@ -27,6 +27,14 @@ header{position:sticky;top:0;z-index:15;background:#f7f8faeF;backdrop-filter:blu
 @media(hover:hover) and (pointer:fine){.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:30;border-radius:50%;opacity:0;transform:translate(-50%,-50%)}.cursor-dot{width:6px;height:6px;background:var(--blue)}.cursor-ring{width:32px;height:32px;border:1px solid #718ba0a8;transition:width .2s,height .2s,border-color .2s}.cursor-on .cursor-dot,.cursor-on .cursor-ring{opacity:1}.cursor-hover .cursor-ring{width:50px;height:50px;border-color:var(--gold)}}
 
 
+
+/* Keep the hero artwork strictly circular: no rectangular panels or cards */
+.hero-art{width:100%;min-height:450px;overflow:visible}
+.hero-art .orb{width:min(360px,78%);aspect-ratio:1;border-radius:50%;clip-path:circle(50% at 50% 50%)}
+.hero-art .orb:before,.hero-art .orb:after{border-radius:50%;clip-path:circle(50% at 50% 50%)}
+.art-note{display:none!important}
+@media(max-width:800px){.hero-art{min-height:310px}.hero-art .orb{width:230px}}
+
 /* Updated editorial hero */
 .hero-updated{min-height:660px;grid-template-columns:1.08fr .92fr;gap:70px}
 .hero-copy-block{max-width:650px}
